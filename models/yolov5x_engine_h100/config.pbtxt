@@ -1,0 +1,32 @@
+name: "yolov5x_engine_h100"
+platform: "tensorrt_plan"
+max_batch_size: 40
+
+dynamic_batching {
+}
+
+input [
+  {
+    name: "images"
+    data_type: TYPE_FP32
+    dims: [3, 640, 640]            
+  }
+]
+
+output [
+  {
+    name: "output0"
+    data_type: TYPE_FP32
+    dims: [84, 8400]
+  }
+]
+
+default_model_filename: "yolov5x_engine_h100.engine"
+instance_group [
+  {
+    kind: KIND_GPU
+    count: 0,
+    gpus: [0]
+  }
+]
+

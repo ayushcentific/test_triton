@@ -1,0 +1,7 @@
+*.venv
+*.mp4
+*.mkv
+*.onnx
+*.engine
+*.pt
+*.mov
